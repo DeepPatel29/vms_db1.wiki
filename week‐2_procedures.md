@@ -6,22 +6,24 @@
 
 - **What it does**: Adds a new role to the ROLE table.
 - **Input**: p_role_name (VARCHAR2) - Name of the new role (e.g., 'Manager').
-- **Output**: None (inserts data into the table).
-- **Result**: A new role is added with a unique role_id (e.g., 3 for 'Manager').
+- **p_role_id (OUT NUMBER)** - Variable to store the generated role ID.
+- **Output**: The generated role_id is returned via the p_role_id parameter (e.g., 1).
+- **Result**: A new role is added with a unique role_id (e.g., 3 for 'Manager') and Error handling is also implemented.
 
 **get_role**
 
 - **What it does**: Retrieves all roles from the ROLE table.
-- **Input**: None (uses p_cursor as an OUT parameter).
-- **Output**: p_cursor (SYS_REFCURSOR) - A cursor with all role records.
-- **Result**: Shows all roles (e.g., Role ID: 1, Role Name: Admin; Role ID: 2, Role Name: Sales Representative; Role ID: 3, Role Name: Manager).
+- **Input**: p_cursor (OUT SYS_REFCURSOR) - Cursor to hold the result set.
+- **Output**: : A cursor containing all role data (e.g., role_id, role_name).
+- **Result**: Returns all roles (e.g., role_id 1 'Manager', role_id 2 'Administrator') and Error handling is also implemented.
 
 **update_role**
 
-- **What it does**: Updates the name of an existing role.
-- **Input**: p_role_id (NUMBER) - ID of the role to update; p_new_role_name (VARCHAR2) - New name (e.g., 'Administrator').
+- **What it does**: Updates the name of an existing role in the ROLE table.
+- **Input**: p_role_id (NUMBER) - Role ID to update (e.g., 21).
+             p_new_role_name (VARCHAR2) - New role name (e.g., 'Administrator').
 - **Output**: None (updates the table).
-- **Result**: Role name changes (e.g., role_id 3 updated from 'Manager' to 'Administrator').
+- **Result**: Role name changes (e.g., role_id 21 updated to 'Administrator')and Error handling is also implemented.
 
 **delete_role**
 
@@ -42,36 +44,47 @@
   - p_username (VARCHAR2) - Username (e.g., 'Amit').
   - p_email (VARCHAR2) - Email (e.g., '[Amit@example.com](mailto:Amit@example.com)').
   - p_password (VARCHAR2) - Password (e.g., 'amit123').
-- **Output**: None (inserts data into the table).
+  - p_user_id (OUT NUMBER) - Variable to store the generated user ID.
+- **Output**: The generated user_id is returned via the p_user_id parameter (e.g., 1).
 - **Result**:
-  - Success: New user added (e.g., user_id 7 for Amit).
-  - Failure: Error if email is duplicate (e.g., adding 'Aman' with '[Amit@example.com](mailto:Amit@example.com)' fails).
+  - Success: New user added (e.g., user_id 1 for Amit).
+  - Failure: Error if username and email is duplicate 
 
 **get_user**
 
 - **What it does**: Retrieves user details (all users or a specific one).
-- **Input**: p_user_id (NUMBER, optional) - User ID (e.g., 1 or NULL); p_cursor (OUT SYS_REFCURSOR).
-- **Output**: p_cursor - Cursor with user records.
+- **Input**: 
+  - `p_user_id (NUMBER, optional)` - User ID (e.g., `1` or `NULL`); If `NULL`, fetches all users.
+  - `p_cursor (OUT SYS_REFCURSOR)` - Cursor to hold the result set.
+- **Output**: A cursor containing user data (e.g., user_id, role_id, username, email, password).
 - **Result**:
-  - If p_user_id is NULL: Shows all users (e.g., Sarita, Jashan, etc.).
-  - If p_user_id is given: Shows one user (e.g., User ID: 1, Username: Sarita, Email: [Sarita@example.com](mailto:Sarita@example.com), Role ID: 1).
+  - If `p_user_id` is `NULL`: Shows all users (e.g., Sarita, Jashan, etc.).
+  - If `p_user_id` is provided: Shows the user with the specified ID (e.g., user with ID `1` 'Amit').
 
 **update_user**
 
-- **What it does**: Updates a user’s username and email.
-- **Input**:
-  - p_user_id (NUMBER) - User ID (e.g., 7).
-  - p_username (VARCHAR2) - New username (e.g., 'SaritaUpdated').
-  - p_email (VARCHAR2) - New email (e.g., '[Sarita.updated@example.com](mailto:Sarita.updated@example.com)').
-- **Output**: None (updates the table).
-- **Result**: User details updated (e.g., user_id 7 changes to 'SaritaUpdated' and '[Sarita.updated@example.com](mailto:Sarita.updated@example.com)').
+- **What it does**: Updates an existing user in `USER_TABLE`.
+- **Input**: 
+  - `p_user_id (NUMBER)` - User ID to update (e.g., `23`).
+  - `p_username (VARCHAR2)` - New username (e.g., `'AmitUpdated'`).
+  - `p_email (VARCHAR2)` - New email (e.g., `'amit.updated@example.com'`).
+  - `p_password (VARCHAR2)` - New password (e.g., `'newpass123'`).
+  - `p_role_id (NUMBER)` - New role ID (e.g., `2`).
+- **Output**: `None` (updates the table).
+- **Result**: 
+  - The user’s details are updated (e.g., user with ID `23` updated to `'AmitUpdated'`, `'amit.updated@example.com'`, `role_id 2`).
+  - If no user with the specified ID exists, it displays `No user found with ID: <p_user_id>`.
+
 
 **delete_user**
 
-- **What it does**: Deletes a user from USER_TABLE.
-- **Input**: p_user_id (NUMBER) - User ID to delete (e.g., 7).
-- **Output**: None (deletes from the table).
-- **Result**: User is removed (e.g., user_id 7 'Amit' is deleted).
+- **What it does**: Deletes a user from `USER_TABLE`.
+- **Input**: 
+  - `p_user_id (NUMBER)` - User ID to delete (e.g., `23`).
+- **Output**: `None` (deletes from the table).
+- **Result**: 
+  - The specified user is removed (e.g., user with ID `23` and username `'Amit'` is deleted).
+  - If no user with the specified ID exists, it displays `No user found with ID: <p_user_id>`.
 
 **AUDIT_LOG Procedures (in audit_procedures package)**
 
