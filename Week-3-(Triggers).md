@@ -79,3 +79,28 @@
 - **Purpose**: Monitors service updates for operational and billing accuracy.
 
 ### Audit Trigger Documentation End
+
+## Trigger for invoice and payment
+
+### 1. **trg_auto_generate_invoice**
+- **Purpose**: Generates an invoice when a service's status is updated to "Completed."
+- **Event**: Trigger fires **AFTER UPDATE** on the `service` table, when the status is set to "Completed."
+- **Logic**:
+  - Retrieves `app_id` from the `appointment` table based on `service_id`.
+  - Checks if an invoice exists for the service and appointment.
+  - If no invoice exists, a new one is created with the service cost and current date.
+
+### 2. **trg_prevent_duplicate_invoices**
+- **Purpose**: Prevents insertion of duplicate invoices for the same service and appointment.
+- **Event**: Trigger fires **BEFORE INSERT** on the `invoice` table.
+- **Logic**:
+  - Checks if an invoice already exists for the same `service_id` and `app_id`.
+  - If an invoice exists, an error is raised, preventing the insert.
+
+### 3. **trg_prevent_duplicate_payments**
+- **Purpose**: Prevents duplicate payments for the same invoice.
+- **Event**: Trigger fires **BEFORE INSERT** on the `payment` table.
+- **Logic**:
+  - Checks if a payment has already been made for the given `invoice_id`.
+  - If a payment exists, an error is raised, preventing the insert.
+
