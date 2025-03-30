@@ -1,3 +1,12 @@
+## BEFORE DELETE Trigger: trg_role_before_delete
+- Prevent deletion if role is in use
+- This prevents deleting a role if it’s referenced in USER_TABLE.
+
+##  BEFORE UPDATE Trigger: trg_user_before_insert
+- Prevent changing role_id to non-existent role
+- This ensures that if role_id is updated, it references a valid role in the ROLE table.
+
+
 # Audit Trigger Documentation
 ## 1. trg_user_audit
 - **Table**: `USER_TABLE`
