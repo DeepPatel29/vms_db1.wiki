@@ -3,8 +3,9 @@
 In Week 1, we focused on setting up the database schema and populating it with initial data. The database consists of several tables that represent different entities in our system, such as roles, users, customers, vehicles, appointments, employees, services, invoices, payments, and inventory.
 
 ## ER Diagram
-![image](https://github.com/user-attachments/assets/8b28e479-344d-4b88-a9e1-6e5126ffd005)
-![image](https://github.com/user-attachments/assets/98fbdb56-9649-4d15-968f-e6d79d74f84a)
+![image](https://github.com/user-attachments/assets/1d68f709-1bab-490f-8ae7-1b52043175d9)
+![image](https://github.com/user-attachments/assets/2783a7f1-966f-43f7-9053-ac07d4911982)
+
 
 ## Gantt Chart
 ![image](https://github.com/user-attachments/assets/360eb47b-00a9-48cb-8582-6614c460173d)
