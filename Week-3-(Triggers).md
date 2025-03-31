@@ -104,3 +104,45 @@
   - Checks if a payment has already been made for the given `invoice_id`.
   - If a payment exists, an error is raised, preventing the insert.
 
+## Trigger for appointment and vehicle
+
+### Trigger: `trg_appointment_overlap`
+
+- **Type**: BEFORE Trigger
+- **Purpose**: Prevents scheduling conflicts by ensuring no two appointments for the same employee (`emp_id`) occur at the same date (`app_date`) and time (`app_time`) before an `INSERT` or `UPDATE` operation.
+- **Logic**:
+  - Declares a variable `v_count` to store the number of conflicting appointments.
+  - Queries the `APPOINTMENT` table to count rows where:
+    - `emp_id` matches `:NEW.emp_id`.
+    - `app_date` matches `:NEW.app_date`.
+    - `app_time` matches `:NEW.app_time`.
+    - `app_id` is different from `:NEW.app_id` (using `NVL(:NEW.app_id, -1)` to handle inserts where `app_id` is null).
+  - If `v_count > 0`, raises an error indicating a scheduling conflict.
+- **Error Handling**:
+  - Raises custom exception `-20004` with message: `"Employee already has an appointment at this date and time"` if a conflict is detected.
+- **Use Case**: Ensures employees are not double-booked, maintaining scheduling integrity for service appointments.
+
+
+### Trigger: `trg_appointment_date_check`
+
+- **Type**: BEFORE Trigger
+- **Purpose**: Ensures that the `app_date` for a new appointment is not in the past (before the current date) before an `INSERT` operation is committed.
+- **Logic**:
+  - Compares `:NEW.app_date` with `TRUNC(SYSDATE)` (current date without time).
+  - If `:NEW.app_date < TRUNC(SYSDATE)`, raises an error indicating the date is in the past.
+- **Error Handling**:
+  - Raises custom exception `-20036` with message: `"Appointment date cannot be in the past"` if the date is earlier than today.
+- **Use Case**: Prevents scheduling new appointments for past dates, ensuring appointments are planned for the present or future.
+
+### Trigger: `trg_vehicle_year_check`
+
+- **Type**: BEFORE Trigger
+- **Purpose**: Ensures that the `Year` of a vehicle is neither in the future (beyond the current year) nor unreasonably old (before 1900) before an `INSERT` or `UPDATE` operation is committed.
+- **Logic**:
+  - Compares `:NEW.Year` with the current year extracted from `SYSDATE` using `EXTRACT(YEAR FROM SYSDATE)`.
+  - If `:NEW.Year > EXTRACT(YEAR FROM SYSDATE)`, raises an error indicating the year is in the future.
+  - If `:NEW.Year < 1900`, raises an error indicating the year is too old.
+- **Error Handling**:
+  - Raises custom exception `-20032` with message: `"Vehicle year cannot be in the future"` if the year exceeds the current year.
+  - Raises custom exception `-20033` with message: `"Vehicle year cannot be before 1900"` if the year is before 1900.
+- **Use Case**: Prevents the insertion or updating of vehicle records with invalid years, ensuring data integrity for vehicle manufacturing dates.
