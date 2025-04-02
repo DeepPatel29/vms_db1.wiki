@@ -146,3 +146,47 @@
   - Raises custom exception `-20032` with message: `"Vehicle year cannot be in the future"` if the year exceeds the current year.
   - Raises custom exception `-20033` with message: `"Vehicle year cannot be before 1900"` if the year is before 1900.
 - **Use Case**: Prevents the insertion or updating of vehicle records with invalid years, ensuring data integrity for vehicle manufacturing dates.
+
+
+Triggers for service, inventory and service_inventory
+
+##1. trg_service_complete_status
+•	Purpose:  updates the status of a service to 'Completed' when sufficient inventory is available.
+•	Event: Fires AFTER INSERT OR UPDATE on the service_inventory table, for each row.
+•	Logic: 
+o	Retrieves the current status of the service from the Service table using :NEW.service_id.
+o	Proceeds only if the service status is not already 'Completed'.
+o	Retrieves the available quantity from the inventory table .
+o	Retrieves the quantity_used from the service_inventory table for the same service_id and item_id.
+o	If the available quantity (v_required_quantity) is greater than or equal to the used quantity (v_available_quantity), updates the Service table to set status = 'Completed' for the given service_id.
+•	Error Handling: 
+•  display  message "Service not found for the given service_id" if no service or inventory record is found. Otherwise throw an "Error occurred in trg_service_complete_status: <error message>" for any other issues.
+•	Use Case: Ensures a service is marked as completed only when all required inventory items are sufficiently available, automating status updates based on inventory usage.
+
+
+##2. trg_service_auto_cost_update
+•	Purpose: updates the cost of a service in the Service table based on the cost of inventory items used, after an insert or update in the service_inventory table.
+•	Event: Fires AFTER INSERT OR UPDATE on the service_inventory table, for each row.
+•	Logic: 
+o	Retrieves the price_per_unit of the item from the inventory table using :NEW.item_id.
+o	Calculates the total cost for the used item as v_total_cost = v_item_price * :NEW.quantity_used.
+o	Updates the Service table by adding v_total_cost to the existing cost for the given service_id (:NEW.service_id).
+•	Error Handling: 
+o	When NO_DATA_FOUND display a message 'Item not found for the given item_id' via DBMS_OUTPUT.PUT_LINE if no matching inventory record exists.
+o	Else: 'Error occurred in trg_service_auto_cost_update: ' for other unexpected errors.
+•	Use Case: Automates cost calculation for services based on inventory usage, ensuring accurate billing without manual updates.
+
+
+##3. trg_service_status_prevent_change
+•	Purpose: Prevents updating a service status to 'Completed' if there are pending inventory items where quantity_used is less than the available quantity in inventory.
+•	Event: Fires BEFORE UPDATE of the status column on the Service table, for each row.
+•	Logic: 
+o	Counts the number of pending inventory items by joining service_inventory and inventory tables 
+o	stores the count in v_pending_inventory_count.
+o	If v_pending_inventory_count > 0 and the new status (:NEW.status) is 'Completed', then raises an error to prevent the update.
+•	Error Handling: 
+o	Raises custom exception -20001 with message 'Cannot change status to Completed due to pending inventory items' if pending items exist.
+o	OTHERWISE: 'Error occurred in while change: <SQLERRM>' via DBMS_OUTPUT.PUT_LINE for unexpected errors.
+•	Use Case: Ensures a service cannot be marked as completed prematurely if inventory usage is incomplete, maintaining data consistency.
+
+
