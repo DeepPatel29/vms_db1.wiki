@@ -4,6 +4,7 @@ In Week 1, we focused on setting up the database schema and populating it with i
 
 ## ER Diagram
 ![image](https://github.com/user-attachments/assets/1d68f709-1bab-490f-8ae7-1b52043175d9)
+---
 ![image](https://github.com/user-attachments/assets/2783a7f1-966f-43f7-9053-ac07d4911982)
 
 
