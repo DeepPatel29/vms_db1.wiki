@@ -1,4 +1,4 @@
-**Functions Documentation:**
+## **Functions Documentation:**
 
 **ROLE Table Functions (in role_functions package)**
 
@@ -32,7 +32,7 @@
 - **Result**:
   - Success: Shows the latest time (e.g., for 'USER_TABLE', returns '2025-03-18 10:00:00'; for 'ROLE', returns '2025-03-18 12:00:00').
   - Failure: Error if no logs for the table (e.g., for 'Customer', shows 'ORA-20014: No audit logs found for table: Customer').
-
+---
 **CUSTOMER Table Functions (in customer_functions package)**
 
 **get_customer_count**
