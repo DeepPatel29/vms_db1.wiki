@@ -1,4 +1,42 @@
-**Procedure Documentation**
+## **Procedure Documentation**
+
+### Procedure: Authenticate User
+
+### Description
+Authenticates a user by verifying their email and password, and retrieves the associated role name.
+
+### **Input Parameters**
+- `p_email` (IN `VARCHAR2`):  
+  The email address of the user attempting to authenticate.  
+  **Example:** `'sarita.@example.com'`
+
+- `p_password` (IN `VARCHAR2`):  
+  The password provided by the user for authentication.  
+  **Example:** `'Pass123'`
+
+- `p_role_name` (OUT `VARCHAR2`):  
+  Variable to store the role name associated with the authenticated user.
+
+
+### **Output**
+- The role name of the authenticated user is returned via the `p_role_name` parameter.  
+  **Example Output:** `'Admin'`
+
+
+### **Result**
+- **Success:**  
+  If authentication succeeds:
+  - A welcome message is displayed.  
+    **Example:** `Authentication successful! Welcome, Sarita. You are logged in as an Admin.`
+  - The `p_role_name` is populated with the user's role.
+
+- **Failure:**  
+  If authentication fails (e.g., due to invalid email or password):
+  - An error message is displayed.
+  - The procedure terminates without setting `p_role_name`.
+
+---
+
 
 **ROLE Table Procedures (in role_procedures package)**
 
@@ -33,7 +71,7 @@
 - **Result**:
   - Success: Role is deleted (e.g., role_id 3 deleted).
   - Failure: Error if users exist (e.g., role_id 1 fails because users like Sarita use it).
-
+---
 **USER_TABLE Procedures (in user_procedures package)**
 
 **add_user**
@@ -85,7 +123,7 @@
 - **Result**: 
   - The specified user is removed (e.g., user with ID `23` and username `'Amit'` is deleted).
   - If no user with the specified ID exists, it displays `No user found with ID: <p_user_id>`.
-
+---
 **AUDIT_LOG Procedures (in audit_procedures package)**
 
 **get_audit_logs**
@@ -100,7 +138,7 @@
 - **Result**:
   - No filters (NULL, NULL, NULL): Shows all logs (e.g., Audit ID: 1 for USER_TABLE, Audit ID: 2 for ROLE).
   - Filter by 'USER_TABLE': Shows only USER_TABLE logs (e.g., Audit ID: 1, User: Sarita, Action: UPDATE, Old Value: [Sarita@example.com](mailto:Sarita@example.com), New Value: [Sarita.updated@example.com](mailto:Sarita.updated@example.com), Updated At: 2025-03-18 10:00:00).
-
+---
 **CUSTOMER Table Procedures (in customer_procedures package)**
 
 **add_customer**
