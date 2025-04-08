@@ -148,24 +148,36 @@
 - **Use Case**: Prevents the insertion or updating of vehicle records with invalid years, ensuring data integrity for vehicle manufacturing dates.
 
 
-________________________________________
+***
+
 ## **Triggers for service, inventory and service_inventory**
 
 ## 1.**Trigger **: trg_service_auto_cost_update
 
 **Type :**AFTER INSERT OR UPDATE on service_inventory 
+
 **Purpose :**Automatically updates the total cost of a service when inventory items are added or updated in the service_inventory table.
+
 **Logic	:**Fetch the price per unit for the item_id used and Calculate the cost by multiplying the price with the quantity used and add the calculated cost to the Service table.
-**Error Handling :**		If data not found then display message “Item not found for the given Iten_id :” else throw an error ‘Error occurred in trg_service_auto_cost_update: '
-**Use Case :**		Here we uses 6 units of oil for eg:  (item_id = 2022) during a service. When this is recorded in service_inventory, the cost of the service is automatically increased based on the item’s price.
+
+**Error Handling :**If data not found then display message “Item not found for the given Iten_id :” else throw an error ‘Error occurred in trg_service_auto_cost_update: '
+
+**Use Case :** Here we uses 6 units of oil for eg:  (item_id = 2022) during a service. When this is recorded in service_inventory, the cost of the service is automatically increased based on the item’s price.
 
 ## **2.Trigger : trg_inventory_qty_warning**
-**Type: **BEFORE INSERT OR UPDATE on inventory
+
+**Type:** BEFORE INSERT OR UPDATE on inventory
+
 **Purpose :**Displays a warning message when inventory quantity drops below a threshold (5 units).
+
 **Logic	:**Trigger Checks if NEW quantity < 5 before inserting or updating. If true then it logs a warning message.
-**Error Handling :**	No exceptions are raised—only a warning is shown. This avoids stopping the operation.
-**Use Case:**	As an example when we updates brake fluid stock to 3 units. The trigger logs a message: “Warning: Quantity... is below the required level.” Useful for low stock alerts.
-________________________________________
+
+**Error Handling :**No exceptions are raised—only a warning is shown. This avoids stopping the operation.
+
+**Use Case:**As an example when we updates brake fluid stock to 3 units. The trigger logs a message: “Warning: Quantity... is below the required level.” Useful for low stock alerts.
+
+***
+
 
 
 
