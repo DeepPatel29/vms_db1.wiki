@@ -19,7 +19,7 @@ Constraints: role_name can only be 'Admin' or 'Sales Representative'.
 
 ## USER_TABLE
 Purpose: Stores user information.  
-Key Fields: user_id, role_id, username, Email  
+Key Fields: user_id, role_id, username, Email, Password 
 Constraints: Email must be unique.  
 
 ## AUDIT_LOG
