@@ -347,9 +347,9 @@ Authenticates a user by verifying their email and password, and retrieves the as
 \---- SERVICE Table Procedures for add_service
 
 **add_service**  
-<br/>What it does : The add_service procedure inserts a new record into the Service table.
+<br/>**What it does** : The add_service procedure inserts a new record into the Service table.
 
-Input : p_service_type – type of service (e.g., "Engine Tune-Up").
+**Input **: p_service_type – type of service (e.g., "Engine Tune-Up").
 
 p_service_date – date when the service is scheduled (e.g., '2025-03-20').
 
@@ -357,29 +357,29 @@ p_status – status of the service (e.g., "Pending").
 
 p_cost – cost of the service (e.g., 150.00).
 
-Output: It inserts a new record into the Service table.
+**Output**: It inserts a new record into the Service table.
 
-Result : A new record is added to the Service table with the provided details.
+**Result **: A new record is added to the Service table with the provided details.
 
 \------ SERVICE Table Procedures for get service
 
 **get_service**
 
-What it does : The get_service procedure retrieves service records from the Service table. It uses a **SYS_REFCURSOR**, a cursor that allows fetching multiple rows dynamically.
+**What it does** : The get_service procedure retrieves service records from the Service table. It uses a **SYS_REFCURSOR**, a cursor that allows fetching multiple rows dynamically.
 
-Input : p_service_id specific service ID retrieve If NULL then all records are returned.
+**Input **: p_service_id specific service ID retrieve If NULL then all records are returned.
 
-Output : If p_service_id is **NULL** then it retrieves all service records p_service_id is **provided** then it retrieves only the matching service record.
+**Output **: If p_service_id is **NULL** then it retrieves all service records p_service_id is **provided** then it retrieves only the matching service record.
 
-Result : if procedure successful then procedure fetches service records and prints all or if procedure fail then throw an ERROR .
+**Result **: if procedure successful then procedure fetches service records and prints all or if procedure fail then throw an ERROR .
 
 \------ SERVICE Table Procedures for update service
 
 **Update_service**
 
-What it does : The update_service procedure updates the **status** and **cost** of an existing service record in the Service table based on the given service_id.
+**What it does **: The update_service procedure updates the **status** and **cost** of an existing service record in the Service table based on the given service_id.
 
-Input : p_service_id – update service ID p_status – new status of the service (e.g., "Completed") p_cost – new cost of the service.
+**Input **: p_service_id – update service ID p_status – new status of the service (e.g., "Completed") p_cost – new cost of the service.
 
 #### Result
 
@@ -401,11 +401,11 @@ An error message is raised:
 
 **Delete_service**
 
-What it does : this procedure removes a service record from the **Service** table along with its related records in the **service_inventory** table. first deletes any records in service_inventory linked to the given service_id. Then deletes the corresponding record from the Service table. If no matching service_id is found, an error is raised.
+**What it does** : this procedure removes a service record from the **Service** table along with its related records in the **service_inventory** table. first deletes any records in service_inventory linked to the given service_id. Then deletes the corresponding record from the Service table. If no matching service_id is found, an error is raised.
 
-Input : p_service_id – service ID
+**Input **: p_service_id – service ID
 
-Result : If Execution is Successful then service record with service_id = 1 is removed from the Service table.
+**Result **: If Execution is Successful then service record with service_id = 1 is removed from the Service table.
 
 If Execution Fails :
 
@@ -419,87 +419,140 @@ Case 2: The procedure rolls back the transaction. An error message is raised
 
 **Add_inventory**
 
-What it does : add_inventory_item procedure inserts a new inventory item into the **inventory** table.
+**What it does **: add_inventory_item procedure inserts a new inventory item into the **inventory** table.
 
-Input : p_item_name – Name of the inventory item (e.g., "Air Filter").
+**Input **: p_item_name – Name of the inventory item (e.g., "Air Filter").
 
 p_quantity – Number of items in stock (e.g., 20).
 
 p_price_per_unit – Price per unit of the item (e.g., 25.00).
 
-Output: It inserts a new record into the inventory table.
+**Output**: It inserts a new record into the inventory table.
 
-Result : A new record is added to the inventory table.
+**Result **: A new record is added to the inventory table.
 
 \--- INVENTORY Table Procedures for get_inventory
 
 **Get_inventory**
 
-What it does : get_inventory procedure retrieves inventory items from the **inventory** table. If p_item_id is **NULL** then it retrieves all inventory records. If p_item_id is provided then it retrieves only matching record. The results are stored in a SYS_REFCURSOR which allows fetching multiple rows dynamically.
+**What it does** : get_inventory procedure retrieves inventory items from the **inventory** table. If p_item_id is **NULL** then it retrieves all inventory records. If p_item_id is provided then it retrieves only matching record. The results are stored in a SYS_REFCURSOR which allows fetching multiple rows dynamically.
 
-Input : p_item_id retrieve specific ID of a inventory item to retrieve.
+**Input **: p_item_id retrieve specific ID of a inventory item to retrieve.
 
 p_cursor A cursor holds the query result.
 
-Result : The procedure fetches inventory records and display record . If fails then throw an error.
+**Result **: The procedure fetches inventory records and display record . If fails then throw an error.
 
 \--- INVENTORY Table Procedures for update_inventory
 
 **Update_inventory**
 
-What it does : The update_inventory procedure updates the **quantity** and **price per unit** of an existing inventory item in the **inventory** table.
+**What it does** : The update_inventory procedure updates the **quantity** and **price per unit** of an existing inventory item in the **inventory** table.
 
-Input : p_item_id – update inventory ID.
+**Input **: p_item_id – update inventory ID.
 
 p_quantity – new quantity for the item.
 
 p_price_per_unit – new price per unit.
 
-Result : The quantity and price of the inventory item with item_id = 1 are updated. If fails then throw an error.
+**Result **: The quantity and price of the inventory item with item_id = 1 are updated. If fails then throw an error.
 
 \--Inventory table procedure for delete_inventory
 
 **Delete_inventory**
 
-What it does : procedure removes an inventory item from the **inventory** table
+**What it does** : procedure removes an inventory item from the **inventory** table
 
-Input : p_item_id – The ID of the inventory item to delete.
+**Input **: p_item_id – The ID of the inventory item to delete.
 
-Result : inventory item with item_id = 1 is deleted.  
+**Result **: inventory item with item_id = 1 is deleted.  
 
 \----SERVICE_INVENTORY Table Procedures use_inventory
 
 **Use_inventory**
 
-What it does : use_inventory procedure manages the usage of inventory items in service.
+**What it does** : use_inventory procedure manages the usage of inventory items in service.
 
-Input : p_service_id – service ID for an inventory item.
+**Input **: p_service_id – service ID for an inventory item.
 
 p_item_id – ID of the inventory item used.
 
 p_quantity_used – quantity of the inventory item used for the service.
 
-Result : A new record is inserted into the **service_inventory** table If execution fails then throw an error.  
+**Result **: A new record is inserted into the **service_inventory** table If execution fails then throw an error.  
 
 \--procedure for get service_inventory
 
 **Get_service_inventory**
 
-What it does : get_service_inventory procedure retrieves the inventory details associated with a specific service.
+**What it does** : get_service_inventory procedure retrieves the inventory details associated with a specific service.
 
-Input : p_service_id – service Id for retrieved inventory details p_cursor A cursor that will hold the query results.
+**Input **: p_service_id – service Id for retrieved inventory details p_cursor A cursor that will hold the query results.
 
-Result : The procedure fetches the service inventory details for the specified service and display all records. If fails then No data is retrieved and the process is stopped.
+**Result **: The procedure fetches the service inventory details for the specified service and display all records. If fails then No data is retrieved and the process is stopped.
 
 \--procedure for delete service_inventory
 
 **Delete service_inventory**
 
-What it does : delete_service_inventory procedure removes a specific record from the **service_inventory** table.
+**What it does** : delete_service_inventory procedure removes a specific record from the **service_inventory** table.
 
-Input : p_service_id – service ID for inventory record p_item_id – inventory ID .
+**Input **: p_service_id – service ID for inventory record p_item_id – inventory ID .
 
-Results : record with service_id = 1 and item_id = 2 is deleted from the **service_inventory** table.
+**Results **: record with service_id = 1 and item_id = 2 is deleted from the **service_inventory** table.
+
+
+**--search_service_inventory_by_item_id**
+
+**What it does** : Searches for records in the service_inventory table by item ID (partial match).
+
+**Input**: p_item_id (VARCHAR2) — Item ID to search.
+
+**Output **: Printed service inventory details: service_id, item_id, quantity_used.
+
+**Result **: Displays matching service-inventory records or a message if none found.
+
+**--search_service_by_type**
+
+**What it does** : Searches services exactly matching the given service type (case-insensitive) and returns results in a cursor.
+
+**Input **: p_service_type (VARCHAR2) — Service type to match exactly.
+
+**Output **: Returns a SYS_REFCURSOR containing: service_id, service_type, service_date, status, cost.
+
+**Result **: Cursor can be fetched to display service details dynamically (like a table view).
+
+**--get_all_service_inventory**
+
+**What it does** : Retrieves all service inventory records, optionally filtered by a specific item ID.
+
+**Input **: p_item_id (NUMBER, optional) — Item ID to filter (can be NULL for all records).
+
+**Output **: SYS_REFCURSOR with service_id, item_id, quantity_used.
+
+**Result **: Displays all service inventory records or filtered by item ID.
+
+**--search_service_inventory_by_item_id**
+
+**What it does** : Searches service inventory for a specific item ID (similar to get_all_service_inventory but used specifically for searching).
+
+**Input **: p_item_id (NUMBER, optional) — Item ID to search.
+
+**Output **: SYS_REFCURSOR with service_id, item_id, quantity_used.
+
+**Result **: Displays the matched service inventory records.
+
+
+**--get_inventory_alerts**
+
+**What it does **: Lists inventory items with quantity below a threshold (default 10), along with linked service inventory info.
+
+**Input **: No input parameter (internally uses threshold of 10).
+
+**Output **: SYS_REFCURSOR with item_id, item_name, quantity, price_per_unit, service_id, quantity_used.
+
+**Result **: Displays inventory items that need replenishment along with their usage details.
+
 
 **Invoice and Payment Procedures Documentation**
 
