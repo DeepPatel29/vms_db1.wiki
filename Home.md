@@ -16,8 +16,6 @@ This wiki serves as the guide for setting up, contributing to, and maintaining t
 6. [Contributing](#contributing)
 7. [Troubleshooting](#troubleshooting)
 8. [Documentation](#documentation)
-9. [License](#license)
-
 ---
 
 ## Repository Structure
@@ -29,16 +27,6 @@ The repository consists of the following files:
 - **Procedures.sql**: Defines complex operations through stored procedures such as `user_procedures.add_user`, `appointment_procedures.schedule_appointment`, and `invoice_pkg.generate_invoice`.
 - **TestBlocks.sql**: Provides PL/SQL test blocks to validate the system’s functionality across various use cases.
 - **README.md**: Offers an overview of the project, setup instructions, and usage guidelines.
-
-plaintext
-vehicle-management-system/
-├── Schema.sql
-├── Triggers.sql
-├── Functions.sql
-├── Procedures.sql
-├── TestBlocks.sql
-└── README.md
-
 
 Prerequisites
 -------------
@@ -61,7 +49,7 @@ Setup Instructions
 
 Follow these steps to set up the project locally:
 
-1.  git clone https://github.com/your-username/vehicle-management-system.gitcd vehicle-management-system
+1.  git clone https://github.com/DeepPatel29/vms_db1.git
     
 2.  **Set Up Oracle Database**:
     
@@ -69,14 +57,11 @@ Follow these steps to set up the project locally:
         
     *   Create a user/schema with sufficient privileges (e.g., CREATE TABLE, CREATE TRIGGER, CREATE PROCEDURE).
         
-    *   CREATE USER vehicle\_admin IDENTIFIED BY password;GRANT CONNECT, RESOURCE, CREATE SESSION TO vehicle\_admin;
         
 3.  **Execute SQL Scripts**:
     
-    *   Connect to your Oracle database using SQL\*Plus, SQLcl, or SQL Developer.
-        
-    *   sqlplus vehicle\_admin/password @Schema.sqlsqlplus vehicle\_admin/password @Triggers.sqlsqlplus vehicle\_admin/password @Functions.sqlsqlplus vehicle\_admin/password @Procedures.sqlsqlplus vehicle\_admin/password @TestBlocks.sql
-        
+    *   Connect to your Oracle database using SQL Developer.
+                
     *   Alternatively, in SQL Developer, open and execute each file sequentially.
         
 4.  **Verify Setup**:
